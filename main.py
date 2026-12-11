@@ -17,6 +17,7 @@ def main():
     # about twenty-five words.
     assert 1 <= len(LINE) <= 160, len(LINE)  # 138 characters as written
     assert len(LINE.split()) == 25, len(LINE.split())
+    assert LINE.startswith("refactor:") and LINE.endswith(".")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
